@@ -1,0 +1,17 @@
+name: check
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Markdown files are non-empty
+        run: |
+          for f in $(git ls-files '*.md'); do
+            test -s "$f" || { echo "empty: $f"; exit 1; }
+          done
